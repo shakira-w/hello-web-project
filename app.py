@@ -6,6 +6,33 @@ app = Flask(__name__)
 
 # == Your Routes Here ==
 
+@app.route('/submit', methods=['POST'])
+def post_submit():
+    name = request.form['name']
+    message = request.form['message']
+    return f'Thanks {name}, you sent this message: "{message}"'
+
+@app.route('/wave', methods=['GET'])
+def wave():
+    name = request.args.get('name')
+    return f'I am waving at {name}'
+
+@app.route('/count_vowels', methods=['POST'])
+def count_vowels():
+    text = request.form['text']
+    vowel_number = 0
+    for letter in text:
+        if letter in 'aeiou':
+            vowel_number += 1
+    return f'There are {vowel_number} vowels in "{text}"'
+
+@app.route('/sort-names', methods=['POST'])
+def sort_names():
+    names_string = request.form['names']
+    names_list = [name.strip() for name in names_string.split('.')]
+    sorted_names = sorted(names_list)
+    return ", ".join(sorted_names)
+
 # == Example Code Below ==
 
 # GET /emoji
