@@ -10,8 +10,8 @@ from psycopg.rows import dict_row
 # That's why we have provided it!
 class DatabaseConnection:
     # VVV CHANGE BOTH OF THESE VVV
-    DEV_DATABASE_NAME = "hello-web-project"
-    TEST_DATABASE_NAME = "hello-web-project-test"
+    DEV_DATABASE_NAME = "record_store"
+    TEST_DATABASE_NAME = "record_store_test"
 
     def __init__(self, test_mode=False):
         self.connection = None

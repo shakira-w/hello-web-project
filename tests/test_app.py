@@ -72,3 +72,41 @@ def test_post_count_vowels_mercurial(web_client):
     response = web_client.post('/count_vowels', data={'text': 'mercurial'})
     assert response.status_code == 200
     assert response.data.decode('utf-8') == 'There are 4 vowels in "mercurial"'
+
+#  ALBUMS TEST CODE BELOW :
+
+#  SCENARIO 1
+
+#  POST /albums
+#   Title: 'Divinity'
+#   Release_year: 2017
+#   Artist_id: 1
+#   Expected response (200 OK):
+# """
+# (no contents)
+# """
+#  GET /albums
+#  Expected response (200 OK):
+#  should return:
+#  Album(1, Moonlight, 2018, 1)
+#  Album(2, Divinity, 2017, 1)
+
+    
+def test_get_albums(db_connection, web_client):
+    db_connection.seed("seeds/record_store.sql")
+    get_response = web_client.get("/albums")
+
+    assert get_response.status_code == 200
+    assert get_response.data.decode('utf-8') == "" \
+        "Album(1, Moonlight, 2018, 1)"
+
+# SCENARIO 2
+
+# POST /albums
+#  Expected response (400 bad request):
+
+# GET /albums
+#  Expected response (200 OK):
+# should return:
+# Album(1, Moonlight, 2018, 1)
+# Album(2, Divinity, 2017, 1)
